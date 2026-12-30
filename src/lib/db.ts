@@ -29,9 +29,13 @@ async function createPg(): Promise<Driver> {
   types.setTypeParser(1700, (v: string) => parseFloat(v)); // numeric
   types.setTypeParser(20, (v: string) => parseInt(v, 10)); // int8
   types.setTypeParser(1082, (v: string) => v); // date as YYYY-MM-DD
+  const isServerless = Boolean(process.env.AWS_LAMBDA_FUNCTION_NAME || process.env.LAMBDA_TASK_ROOT || process.env.NETLIFY);
   const pool = new Pool({
     connectionString: process.env.DATABASE_URL,
-    max: Number(process.env.DB_POOL_MAX ?? 10),
+    max: Number(process.env.DB_POOL_MAX ?? (isServerless ? 2 : 10)),
+    idleTimeoutMillis: isServerless ? 1000 : 10000,
+    connectionTimeoutMillis: 10000,
+    allowExitOnIdle: isServerless,
     ssl: process.env.DATABASE_SSL === 'false' ? undefined : { rejectUnauthorized: false },
   });
   return {
