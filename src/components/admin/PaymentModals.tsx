@@ -23,18 +23,18 @@ export function VerifyModal({ payment: p, onClose, onDone }: { payment: any; onC
       <button className="btn-primary" onClick={() => go('verify')} disabled={!!busy}>{busy === 'verify'&& <Spinner />}Mark verified</button>
     </>}>
       <div className="grid gap-6 md:grid-cols-2">
-        <div className="rounded-xl border border-slate-200 bg-slate-50 p-2">
+        <div className="rounded-xl border border-white/10 bg-[#0A071E]/80 p-2">
           {proof ? (isPdf ? <a className="btn-outline w-full" href={proof} target="_blank" rel="noreferrer">Open PDF proof</a> : <a href={proof} target="_blank" rel="noreferrer">{/* eslint-disable-next-line @next/next/no-img-element */}<img src={proof} alt="Payment screenshot" className="max-h-[420px] w-full rounded-lg object-contain"/></a>) : <div className="p-8 text-center text-sm text-slate-400">No screenshot</div>}
         </div>
         <div className="space-y-3 text-sm">
           <dl className="grid gap-2">
             {[['Registration', `${p.reg_code} · ${p.full_name}`], ['Mode', PAYMENT_MODE_LABEL[p.mode]], ['Reference / UTR', p.reference], ['Submitted', fmtDateTime(p.created_at)], ['Claimed amount', formatINR(p.amount)]].map(([k, v]) => (
-              <div key={k} className="flex justify-between gap-3 border-b border-slate-100 pb-2"><dt className="text-slate-500">{k}</dt><dd className="text-right font-medium">{v}</dd></div>
+              <div key={k} className="flex justify-between gap-3 border-b border-white/10 pb-2"><dt className="text-slate-400">{k}</dt><dd className="text-right font-medium text-white">{v}</dd></div>
             ))}
           </dl>
           <Field label="Amount actually received (₹)" hint="Adjust only if the bank statement shows a different amount."><input className="input input-sm" type="number" min={1} step="0.01" value={amount} onChange={(e) => setAmount(e.target.value)} /></Field>
           <Field label="Remarks" hint="Required when rejecting (shown to the delegate)."><textarea className="input min-h-[70px]" value={remarks} onChange={(e) => setRemarks(e.target.value)} /></Field>
-          <p className="rounded-lg bg-amber-50 p-2.5 text-xs text-amber-900">Check the reference against the bank / UPI statement before verifying. Verification is logged with your name and cannot be silently changed.</p>
+          <p className="rounded-lg border border-[#FFE600]/35 bg-[#FFE600]/10 p-2.5 text-xs text-[#FFF073]">Check the reference against the bank / UPI statement before verifying. Verification is logged with your name and cannot be silently changed.</p>
         </div>
       </div>
     </Modal>
@@ -83,14 +83,14 @@ export function RecordPaymentModal({ registration, onClose, onDone }: { registra
       {!reg ? (
         <div>
           <Field label="Find registration"><div className="relative"><Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400"/><input autoFocus className="input input-sm pl-9" placeholder="Registration ID, name or mobile" value={q} onChange={(e) => setQ(e.target.value)} /></div></Field>
-          <ul className="mt-3 divide-y divide-slate-100 rounded-xl border border-slate-200">
-            {found.map((r) => <li key={r.id}><button className="flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left text-sm hover:bg-slate-50" onClick={() => { setReg(r); setF((x) => ({ ...x, amount: String(r.balance_due) })); }}><span><b className="font-mono text-xs">{r.reg_code}</b> · {r.full_name}<span className="block text-xs text-slate-500">{r.mobile}</span></span><span className="text-xs tabular-nums text-amber-700">Due {formatINR(r.balance_due)}</span></button></li>)}
+          <ul className="mt-3 divide-y divide-white/10 rounded-xl border border-white/15 bg-[#0A071E]/60">
+            {found.map((r) => <li key={r.id}><button className="flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left text-sm transition hover:bg-white/5" onClick={() => { setReg(r); setF((x) => ({ ...x, amount: String(r.balance_due) })); }}><span><b className="font-mono text-xs text-[#00F0FF]">{r.reg_code}</b> · <span className="text-white">{r.full_name}</span><span className="block text-xs text-slate-400">{r.mobile}</span></span><span className="text-xs tabular-nums text-[#FFE600]">Due {formatINR(r.balance_due)}</span></button></li>)}
             {q.length >= 3 && !found.length && <li className="px-3 py-3 text-sm text-slate-400">No matches</li>}
           </ul>
         </div>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-xl bg-slate-50 p-3 text-sm sm:col-span-2"><b className="font-mono">{reg.reg_code}</b> · {reg.full_name} — balance due <b>{formatINR(reg.balance_due)}</b>{!registration && <button className="ml-2 text-xs text-royal underline" onClick={() => setReg(null)}>change</button>}</div>
+          <div className="rounded-xl border border-[#02B7FD]/35 bg-[#02B7FD]/10 p-3 text-sm text-white sm:col-span-2"><b className="font-mono text-[#00F0FF]">{reg.reg_code}</b> · {reg.full_name} — balance due <b>{formatINR(reg.balance_due)}</b>{!registration && <button className="ml-2 text-xs text-[#00F0FF] underline" onClick={() => setReg(null)}>change</button>}</div>
           <Field label="Mode" required><select className="input input-sm" value={f.mode} onChange={(e) => setF({ ...f, mode: e.target.value })}><option value="cash">Cash</option><option value="bank">Bank transfer</option><option value="upi">UPI</option><option value="qr">QR code</option></select></Field>
           <Field label="Amount received (₹)" required hint="Partial payments allowed"><input className="input input-sm" type="number" min={1} step="0.01" value={f.amount} onChange={(e) => setF({ ...f, amount: e.target.value })} /></Field>
           <Field label="Reference / receipt no."><input className="input input-sm" value={f.reference} onChange={(e) => setF({ ...f, reference: e.target.value })} /></Field>

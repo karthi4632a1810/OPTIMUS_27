@@ -166,12 +166,14 @@ export async function dashboardData(f: Filters) {
     p,
   );
   p = P();
+  const validWorkshopId = f.workshopId && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(f.workshopId) ? f.workshopId : null;
+  const wsFilter = validWorkshopId ? `and w.id = $${p.push(validWorkshopId)}::uuid` : '';
   const byWorkshop = await db.query<any>(
     `select w.title || ' · ' || to_char(w.starts_at at time zone 'Asia/Kolkata','DD Mon HH12AM') as name, w.capacity,
             count(r.id) filter (where rw.status = 'booked')::int as booked, count(r.id) filter (where rw.status = 'waitlisted')::int as waitlisted
        from workshops w left join registration_workshops rw on rw.workshop_id = w.id
        left join registrations r on r.id = rw.registration_id and r.status <> 'cancelled' ${range('r.created_at', f, p)} ${regScope(f, p)}
-      where w.event_id = $1 ${f.workshopId ? `and w.id = '${String(f.workshopId).replace(/[^0-9a-f-]/gi, '')}'` : ''}
+      where w.event_id = $1 ${wsFilter}
       group by w.id order by booked desc, w.starts_at limit 25`,
     p,
   );

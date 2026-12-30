@@ -14,7 +14,7 @@ export function SettingsForm({ event }: { event: any }) {
     <>
       <section className="card p-6">
         <h2 className="mb-4 font-semibold">Payment modes</h2>
-        <div className="grid gap-2 sm:grid-cols-2">{MODES.map(([k, l]) => <label key={k} className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5 text-sm"><input type="checkbox" className="h-4 w-4 rounded" checked={!!m[k]} onChange={(e) => setM({ ...m, [k]: e.target.checked })} />{l}</label>)}</div>
+        <div className="grid gap-2 sm:grid-cols-2">{MODES.map(([k, l]) => <label key={k} className="flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.03] px-3 py-2.5 text-sm text-white"><input type="checkbox" className="h-4 w-4 rounded" checked={!!m[k]} onChange={(e) => setM({ ...m, [k]: e.target.checked })} />{l}</label>)}</div>
         <div className="mt-5 grid gap-4 md:grid-cols-2">
           <label className="block"><span className="label">UPI ID</span><input className="input input-sm" value={upi.upi_id} onChange={(e) => setUpi({ ...upi, upi_id: e.target.value })} /></label>
           <label className="block"><span className="label">UPI payee name</span><input className="input input-sm" value={upi.upi_payee_name} onChange={(e) => setUpi({ ...upi, upi_payee_name: e.target.value })} /></label>

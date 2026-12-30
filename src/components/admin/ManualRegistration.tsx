@@ -50,7 +50,7 @@ export function ManualRegistration({ categories, workshops, conferenceMandatory 
         <h2 className="mb-3 font-semibold">Workshops</h2>
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {workshops.map((w) => { const on = sel.includes(w.id); const clash = !on && chosen.find((c) => overlaps(c, w)); const left = w.capacity - w.booked; return (
-            <label key={w.id} className={cn('flex items-start gap-3 rounded-xl border p-3 text-sm', on ? 'border-royal bg-royal-50/50': clash ? 'border-slate-200 opacity-50': 'border-slate-200')}>
+            <label key={w.id} className={cn('flex items-start gap-3 rounded-xl border p-3 text-sm', on ? 'border-[#02B7FD]/60 bg-[#02B7FD]/10': clash ? 'border-white/10 opacity-50': 'border-white/15 bg-white/[0.02]')}>
               <input type="checkbox" disabled={!!clash} className="mt-0.5 h-4 w-4 rounded" checked={on} onChange={(e) => setSel(e.target.checked ? [...sel, w.id] : sel.filter((x) => x !== w.id))} />
               <span><span className="block font-medium">{w.title}</span><span className="text-xs text-slate-500">{fmtDate(w.starts_at)} {fmtTime(w.starts_at)} · {formatINR(w.fee)} · <span className={left <= 0 ? 'font-semibold text-rose-600': ''}>{left <= 0 ? 'full → waitlist': `${left} left`}</span></span>{clash && <span className="block text-xs text-amber-700">Clashes with {clash.title}</span>}</span>
             </label>); })}

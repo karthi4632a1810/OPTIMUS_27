@@ -40,14 +40,14 @@ export function PaymentsLedger({ perms }: { perms: { verify: boolean; record: bo
         <Kpi label="Ledger entries" value={d.total} tone="navy"/>
       </div>}
       <div className="card overflow-hidden">
-        <div className="flex flex-col gap-3 border-b border-slate-100 p-4 xl:flex-row xl:items-center">
+        <div className="flex flex-col gap-3 border-b border-white/10 p-4 xl:flex-row xl:items-center">
           <div className="relative flex-1"><Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400"/><input className="input input-sm pl-9" placeholder="Transaction ID, registration ID, name, UTR…" value={qq} onChange={(e) => setQq(e.target.value)} /></div>
           <select aria-label="Status" className="input input-sm w-auto" value={f.status} onChange={(e) => { setF({ ...f, status: e.target.value }); setPage(1); }}><option value="">All statuses</option>{Object.entries(LEDGER_STATUS_LABEL).filter(([k]) => k !== 'created').map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
           <select aria-label="Mode" className="input input-sm w-auto" value={f.mode} onChange={(e) => { setF({ ...f, mode: e.target.value }); setPage(1); }}><option value="">All modes</option>{Object.entries(PAYMENT_MODE_LABEL).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
           <DateRange from={f.from} to={f.to} onChange={(a, b) => { setF({ ...f, from: a, to: b }); setPage(1); }} />
         </div>
         <div className="relative max-h-[65vh] overflow-auto">
-          {loading && <div className="absolute inset-0 z-20 grid place-items-center bg-white/50"><Spinner className="text-royal"/></div>}
+          {loading && <div className="absolute inset-0 z-20 grid place-items-center bg-[#060414]/60 backdrop-blur-[2px]"><Spinner className="h-5 w-5 text-[#00F0FF]"/></div>}
           <table className="table-x min-w-[1250px]">
             <thead><tr><th>Transaction ID</th><th>Registration</th><th>Payment date</th><th>Mode</th><th>Reference</th><th className="text-right">Total payable</th><th className="text-right">Amount</th><th className="text-right">Balance</th><th>Proof</th><th>Status</th><th>Verified by</th><th>Remarks</th><th /></tr></thead>
             <tbody>{(d?.rows ?? []).map((p: any) => (

@@ -3,8 +3,8 @@ import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Legend, Line, Line
 import { formatINR, fmtDate, PAYMENT_STATUS_LABEL } from '@/lib/format';
 
 /** Validated categorical order (lightness band, CVD separation, normal-vision floor all pass). */
-export const CAT = ['#2A5BC0', '#C9973F', '#00A3C4', '#E2557A', '#8B5CF6', '#5A9E3A'];
-const GRID = '#E8ECF2', AXIS = '#64748B';
+export const CAT = ['#00F0FF', '#FFE600', '#FC2C9C', '#B537FF', '#00E5A0', '#FD6535'];
+const GRID = 'rgba(255,255,255,0.08)', AXIS = '#8BC9EC';
 const axisProps = { tick: { fill: AXIS, fontSize: 11 }, axisLine: false, tickLine: false } as const;
 const short = (d: string) => fmtDate(d, { day: '2-digit', month: 'short'});
 const compactINR = (v: number) => (v >= 100000 ? `₹${(v / 100000).toFixed(v >= 1000000 ? 0 : 1)}L`: v >= 1000 ? `₹${Math.round(v / 1000)}k`: `₹${v}`);
@@ -12,11 +12,11 @@ const compactINR = (v: number) => (v >= 100000 ? `₹${(v / 100000).toFixed(v >=
 function Tip({ active, payload, label, money, labelFmt }: any) {
   if (!active || !payload?.length) return null;
   return (
-    <div className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs">
-      {label != null && <div className="mb-1 font-semibold text-midnight">{labelFmt ? labelFmt(label) : label}</div>}
+    <div className="rounded-xl border border-[#B537FF]/45 bg-[#0F0B26]/95 px-3 py-2 text-xs text-white backdrop-blur-md">
+      {label != null && <div className="mb-1 font-semibold text-white">{labelFmt ? labelFmt(label) : label}</div>}
       {payload.map((p: any) => (
-        <div key={p.dataKey ?? p.name} className="flex items-center gap-2 text-slate-600">
-          <span className="h-2 w-2 rounded-full" style={{ background: p.color ?? p.payload?.fill }} />{p.name}: <b className="tabular-nums text-midnight">{money ? formatINR(p.value) : p.value}</b>
+        <div key={p.dataKey ?? p.name} className="flex items-center gap-2 text-slate-500">
+          <span className="h-2 w-2 rounded-full" style={{ background: p.color ?? p.payload?.fill }} />{p.name}: <b className="tabular-nums text-white">{money ? formatINR(p.value) : p.value}</b>
         </div>
       ))}
     </div>
@@ -26,8 +26,8 @@ function Tip({ active, payload, label, money, labelFmt }: any) {
 export function ChartCard({ title, subtitle, children, empty }: { title: string; subtitle?: string; children: React.ReactNode; empty?: boolean }) {
   return (
     <div className="card flex flex-col p-5">
-      <div className="mb-4"><h3 className="text-sm font-semibold text-midnight">{title}</h3>{subtitle && <p className="text-xs text-slate-500">{subtitle}</p>}</div>
-      <div className="h-64">{empty ? <div className="grid h-full place-items-center rounded-xl bg-slate-50 text-sm text-slate-400">No data for the selected filters</div> : children}</div>
+      <div className="mb-4"><h3 className="font-display text-sm font-semibold text-white">{title}</h3>{subtitle && <p className="text-xs text-slate-500">{subtitle}</p>}</div>
+      <div className="h-64">{empty ? <div className="grid h-full place-items-center rounded-xl border border-white/10 bg-[#0A071E]/60 text-sm text-slate-400">No data for the selected filters</div> : children}</div>
     </div>
   );
 }
@@ -85,8 +85,8 @@ export function WorkshopBars({ data }: { data: any[] }) {
         <YAxis type="category"dataKey="name"{...axisProps} width={170} tickFormatter={(v: string) => (v.length > 28 ? v.slice(0, 27) + '…': v)} />
         <Tooltip content={<Tip />} cursor={{ fill: 'rgba(42,91,192,0.06)'}} />
         <Legend iconType="circle"iconSize={8} wrapperStyle={{ fontSize: 12 }} />
-        <Bar dataKey="booked" name="Booked"stackId="a" fill={CAT[0]} maxBarSize={16} stroke="#fff" strokeWidth={1} />
-        <Bar dataKey="waitlisted" name="Waiting list"stackId="a" fill={CAT[1]} radius={[0, 4, 4, 0]} maxBarSize={16} stroke="#fff" strokeWidth={1} />
+        <Bar dataKey="booked" name="Booked" stackId="a" fill={CAT[0]} maxBarSize={16} stroke="#0F0B26" strokeWidth={1} />
+        <Bar dataKey="waitlisted" name="Waiting list" stackId="a" fill={CAT[1]} radius={[0, 4, 4, 0]} maxBarSize={16} stroke="#0F0B26" strokeWidth={1} />
       </BarChart>
     </ResponsiveContainer>
   );
@@ -100,10 +100,10 @@ export function StatusDonut({ data }: { data: { name: string; value: number }[] 
       <div className="relative h-full flex-1">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
-            <Pie data={data} dataKey="value"nameKey="name"innerRadius="62%"outerRadius="88%"paddingAngle={2} stroke="#fff" strokeWidth={2}>
+            <Pie data={data} dataKey="value" nameKey="name" innerRadius="62%" outerRadius="88%" paddingAngle={2} stroke="#0F0B26" strokeWidth={2}>
               {data.map((d) => <Cell key={d.name} fill={STATUS_COLOR[d.name] ?? '#94A3B8'} />)}
             </Pie>
-            <Tooltip content={({ active, payload }: any) => active && payload?.[0] ? <div className="rounded-xl border bg-white px-3 py-2 text-xs"><b>{PAYMENT_STATUS_LABEL[payload[0].name]}</b>: {payload[0].value}</div> : null} />
+            <Tooltip content={({ active, payload }: any) => active && payload?.[0] ? <div className="rounded-xl border border-[#B537FF]/45 bg-[#0F0B26]/95 px-3 py-2 text-xs text-white"><b>{PAYMENT_STATUS_LABEL[payload[0].name]}</b>: {payload[0].value}</div> : null} />
           </PieChart>
         </ResponsiveContainer>
         <div className="pointer-events-none absolute inset-0 grid place-items-center text-center"><div><div className="text-2xl font-bold">{total}</div><div className="text-[11px] text-slate-500">registrations</div></div></div>

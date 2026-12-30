@@ -80,7 +80,7 @@ export function CrudManager({ entity, canEdit, perms = [], title, description, e
     const v = editing[f.name];
     const set = (val: unknown) => setEditing({ ...editing, [f.name]: val });
     const ro = !!editing.id && f.readOnlyOnEdit;
-    if (ro) return <div className="input input-sm bg-slate-50 text-slate-500">{f.type === 'select'? f.options?.find((o) => o.value === v)?.label ?? v : String(v ?? '—')}</div>;
+    if (ro) return <div className="input input-sm border-white/10 bg-[#0A071E]/60 text-slate-400">{f.type === 'select'? f.options?.find((o) => o.value === v)?.label ?? v : String(v ?? '—')}</div>;
     switch (f.type) {
       case 'textarea': return <textarea className="input min-h-[90px]" value={v ?? ''} onChange={(e) => set(e.target.value)} />;
       case 'bool': return <label className="flex items-center gap-2 pt-2 text-sm"><input type="checkbox" className="h-4 w-4 rounded" checked={!!v} onChange={(e) => set(e.target.checked)} />{f.label}</label>;
@@ -100,8 +100,8 @@ export function CrudManager({ entity, canEdit, perms = [], title, description, e
 
   return (
     <div className={cn(!compact && 'card overflow-hidden')}>
-      <div className={cn('flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between', compact ? 'mb-3': 'border-b border-slate-100 p-4')}>
-        <div>{title !== ''&& <h2 className="font-semibold text-midnight">{title ?? cfg.title}</h2>}{description && <p className="text-xs text-slate-500">{description}</p>}</div>
+      <div className={cn('flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between', compact ? 'mb-3': 'border-b border-white/10 p-4')}>
+        <div>{title !== ''&& <h2 className="font-display font-semibold text-white">{title ?? cfg.title}</h2>}{description && <p className="text-xs text-slate-500">{description}</p>}</div>
         <div className="flex flex-wrap items-center gap-2">
           {cfg.filters?.map((fl) => <select key={fl.name} aria-label={fl.label} className="input input-sm w-auto" value={filters[fl.name] ?? ''} onChange={(e) => setFilters({ ...filters, [fl.name]: e.target.value })}><option value="">All · {fl.label}</option>{fl.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}</select>)}
           {cfg.search && <div className="relative"><Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400"/><input className="input input-sm w-52 pl-9" placeholder="Search…" value={q} onChange={(e) => setQ(e.target.value)} /></div>}

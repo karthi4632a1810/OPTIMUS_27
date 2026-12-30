@@ -85,7 +85,7 @@ export function WorkshopManager({ canManage, faculty }: { canManage: boolean; fa
             <Field label="Faculty names (shown on card)" className="md:col-span-2"><input className="input input-sm" value={edit.faculty_names ?? ''} onChange={(e) => setEdit({ ...edit, faculty_names: e.target.value })} /></Field>
             <Field label="Coordinators" className="md:col-span-2"><input className="input input-sm" value={edit.coordinator_names ?? ''} onChange={(e) => setEdit({ ...edit, coordinator_names: e.target.value })} /></Field>
             <Field label="Assign faculty profiles" className="md:col-span-2">
-              <div className="max-h-36 overflow-y-auto rounded-xl border border-slate-200 p-2">{faculty.length ? faculty.map((f) => (
+              <div className="max-h-36 overflow-y-auto rounded-xl border border-white/15 bg-[#0A071E]/60 p-2">{faculty.length ? faculty.map((f) => (
                 <label key={f.id} className="flex items-center gap-2 px-1 py-1 text-sm"><input type="checkbox" className="h-4 w-4 rounded" checked={(edit.faculty_ids ?? []).includes(f.id)} onChange={(e) => setEdit({ ...edit, faculty_ids: e.target.checked ? [...(edit.faculty_ids ?? []), f.id] : (edit.faculty_ids ?? []).filter((x: string) => x !== f.id) })} />{f.name}</label>
               )) : <p className="p-2 text-xs text-slate-400">Add faculty in Faculty Management first.</p>}</div>
             </Field>

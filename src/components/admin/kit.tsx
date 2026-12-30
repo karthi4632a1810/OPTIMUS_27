@@ -57,8 +57,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       <div className="fixed bottom-4 right-4 z-[100] grid w-[min(92vw,380px)] gap-2" aria-live="polite">
         {items.map((t) => (
-          <div key={t.id} className={cn('flex items-start gap-3 rounded-xl px-4 py-3 text-sm ring-1', t.tone === 'ok'? 'bg-midnight text-white ring-white/10': 'bg-rose-600 text-white ring-rose-700')}>
-            {t.tone === 'ok'? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-cyan"/> : <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0"/>}
+          <div key={t.id} className={cn('flex items-start gap-3 rounded-xl border px-4 py-3 text-sm backdrop-blur-xl', t.tone === 'ok'? 'border-[#02B7FD]/45 bg-[#0F0B26]/95 text-white': 'border-[#FC2C9C]/55 bg-[#2A0A26]/95 text-[#FFE4F2]')}>
+            {t.tone === 'ok'? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#00F0FF]"/> : <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#FF85DC]"/>}
             <span className="flex-1">{t.msg}</span>
             <button onClick={() => setItems((x) => x.filter((i) => i.id !== t.id))} aria-label="Dismiss"><X className="h-4 w-4 opacity-70"/></button>
           </div>
@@ -83,14 +83,14 @@ export function Modal({ open, onClose, title, children, footer, size = 'md'}: { 
   if (!open || !mounted) return null;
   const w = { sm: 'max-w-md', md: 'max-w-xl', lg: 'max-w-3xl', xl: 'max-w-5xl'}[size];
   return createPortal(
-    <div className="fixed inset-0 z-[90] flex items-end justify-center bg-midnight/50 p-0 backdrop-blur-sm sm:items-center sm:p-6"onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div role="dialog" aria-modal="true" className={cn('flex max-h-[92vh] w-full flex-col rounded-t-2xl bg-white sm:rounded-2xl', w)}>
-        <div className="flex items-center justify-between gap-4 border-b border-slate-100 px-6 py-4">
-          <h2 className="text-lg font-bold text-midnight">{title}</h2>
-          <button onClick={onClose} className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-midnight" aria-label="Close"><X className="h-5 w-5"/></button>
+    <div className="fixed inset-0 z-[90] flex items-end justify-center bg-[#04020E]/80 p-0 backdrop-blur-md sm:items-center sm:p-6" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+      <div role="dialog" aria-modal="true" className={cn('flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-2xl border border-[#B537FF]/45 bg-[#0F0B26] text-slate-600 sm:rounded-2xl', w)}>
+        <div className="flex items-center justify-between gap-4 border-b border-white/10 bg-[#140E32] px-6 py-4">
+          <h2 className="font-display text-base font-bold text-white sm:text-lg">{title}</h2>
+          <button onClick={onClose} className="rounded-lg p-1.5 text-slate-400 transition hover:bg-white/10 hover:text-white" aria-label="Close"><X className="h-5 w-5"/></button>
         </div>
         <div className="overflow-y-auto px-6 py-5">{children}</div>
-        {footer && <div className="flex flex-wrap justify-end gap-2 border-t border-slate-100 bg-slate-50/60 px-6 py-4">{footer}</div>}
+        {footer && <div className="flex flex-wrap justify-end gap-2 border-t border-white/10 bg-[#0A071E] px-6 py-4">{footer}</div>}
       </div>
     </div>,
     document.body,
@@ -108,7 +108,7 @@ export function Field({ label, children, hint, required, className }: { label: s
 export function Pagination({ page, pageSize, total, onPage, onSize }: { page: number; pageSize: number; total: number; onPage: (p: number) => void; onSize?: (s: number) => void }) {
   const pages = Math.max(1, Math.ceil(total / pageSize));
   return (
-    <div className="flex flex-col items-center justify-between gap-3 border-t border-slate-100 px-4 py-3 text-sm text-slate-600 sm:flex-row">
+    <div className="flex flex-col items-center justify-between gap-3 border-t border-white/10 px-4 py-3 text-sm text-slate-400 sm:flex-row">
       <div>{total ? <>Showing <b>{(page - 1) * pageSize + 1}</b>–<b>{Math.min(page * pageSize, total)}</b> of <b>{total}</b></> : 'No records'}</div>
       <div className="flex items-center gap-2">
         {onSize && <select className="input input-sm w-auto" value={pageSize} onChange={(e) => onSize(Number(e.target.value))} aria-label="Rows per page">{[25, 50, 100, 200].map((n) => <option key={n} value={n}>{n} / page</option>)}</select>}
@@ -133,8 +133,8 @@ export function DateRange({ from, to, onChange }: { from: string; to: string; on
       <input type="date" aria-label="From date" className="input input-sm w-auto" value={from} onChange={(e) => onChange(e.target.value, to)} />
       <span className="text-xs text-slate-400">to</span>
       <input type="date" aria-label="To date" className="input input-sm w-auto" value={to} onChange={(e) => onChange(from, e.target.value)} />
-      <div className="flex rounded-lg border border-slate-200 bg-white p-0.5 text-xs">
-        {([['Today', 1], ['7d', 7], ['30d', 30], ['All', 'all']] as const).map(([l, v]) => <button key={l} className="rounded-md px-2 py-1 font-medium text-slate-600 hover:bg-slate-100" onClick={() => preset(v)}>{l}</button>)}
+      <div className="flex rounded-lg border border-white/15 bg-[#0D0924] p-0.5 text-xs">
+        {([['Today', 1], ['7d', 7], ['30d', 30], ['All', 'all']] as const).map(([l, v]) => <button key={l} className="rounded-md px-2 py-1 font-medium text-slate-400 transition hover:bg-white/10 hover:text-white" onClick={() => preset(v)}>{l}</button>)}
       </div>
     </div>
   );
@@ -148,7 +148,7 @@ export function UploadButton({ value, onChange, visibility = 'public', kind = 'i
     <div className="flex items-center gap-3">
       {value && kind === 'image'&& visibility === 'public'&& (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={value} alt="" className="h-12 w-12 rounded-lg border border-slate-200 object-cover"/>
+        <img src={value} alt="" className="h-12 w-12 rounded-lg border border-white/15 object-cover"/>
       )}
       {value && (kind === 'file'|| visibility === 'private') && <a className="text-xs font-medium text-royal underline" href={visibility === 'private'|| value.startsWith('private/') ? `/api/admin/files?key=${encodeURIComponent(value)}`: value} target="_blank" rel="noreferrer">View file</a>}
       <label className="btn-outline btn-sm cursor-pointer">

@@ -47,11 +47,11 @@ export function RegistrationDetail({ id, perms, categories, workshops }: { id: s
       </div>
 
       {r.duplicates?.length > 0 && (
-        <div className="mb-5 flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+        <div className="mb-5 flex items-start gap-3 rounded-xl border border-[#FFE600]/40 bg-[#FFE600]/10 p-4 text-sm text-[#FFF073]">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0"/><div><b>Possible duplicate registration.</b> Same email or mobile as: {r.duplicates.map((d: any) => <Link key={d.id} href={`/admin/registrations/${d.id}`} className="ml-1 font-mono font-semibold underline">{d.reg_code} ({d.status})</Link>)}</div>
         </div>
       )}
-      {cancelled && <div className="mb-5 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800"><b>Cancelled</b> {fmtDateTime(r.cancelled_at)} — {r.cancel_reason}{Number(r.net_paid) > 0 && <> · <b>{formatINR(r.net_paid)}</b> received is still held; record a refund from the payments list if applicable.</>}</div>}
+      {cancelled && <div className="mb-5 rounded-xl border border-[#FC2C9C]/45 bg-[#FC2C9C]/10 p-4 text-sm text-[#FF9BD1]"><b>Cancelled</b> {fmtDateTime(r.cancelled_at)} — {r.cancel_reason}{Number(r.net_paid) > 0 && <> · <b>{formatINR(r.net_paid)}</b> received is still held; record a refund from the payments list if applicable.</>}</div>}
 
       <div className="grid gap-6 xl:grid-cols-3">
         <div className="space-y-6 xl:col-span-2">
@@ -62,8 +62,8 @@ export function RegistrationDetail({ id, perms, categories, workshops }: { id: s
                 <div key={k as string}><dt className="text-xs text-slate-500">{k}</dt><dd className="mt-0.5 break-words font-medium text-midnight">{v || '—'}</dd></div>
               ))}
             </dl>
-            {r.admin_notes && <div className="mt-4 rounded-lg bg-slate-50 p-3 text-sm"><span className="text-xs font-semibold text-slate-500">Admin notes: </span>{r.admin_notes}</div>}
-            <div className="mt-5 flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs"><span className="text-slate-500">Delegate self-service link:</span><code className="flex-1 truncate">{link}</code><button className="btn-ghost btn-sm" onClick={() => { navigator.clipboard.writeText(link); t.ok('Link copied'); }}><Copy className="h-3.5 w-3.5"/></button></div>
+            {r.admin_notes && <div className="mt-4 rounded-lg border border-white/10 bg-[#0A071E]/60 p-3 text-sm"><span className="text-xs font-semibold text-slate-400">Admin notes: </span>{r.admin_notes}</div>}
+            <div className="mt-5 flex items-center gap-2 rounded-lg border border-white/15 bg-[#0A071E]/60 px-3 py-2 text-xs"><span className="text-slate-400">Delegate self-service link:</span><code className="flex-1 truncate text-[#00F0FF]">{link}</code><button className="btn-ghost btn-sm" onClick={() => { navigator.clipboard.writeText(link); t.ok('Link copied'); }}><Copy className="h-3.5 w-3.5"/></button></div>
           </section>
 
           <section className="card p-6">
@@ -97,7 +97,7 @@ export function RegistrationDetail({ id, perms, categories, workshops }: { id: s
 
         <div className="space-y-6">
           <section className="card overflow-hidden">
-            <div className="bg-midnight px-5 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-gold">Payment summary</div>
+            <div className="border-b border-white/10 bg-[linear-gradient(100deg,rgba(2,183,253,.18),rgba(153,70,253,.2)_55%,rgba(252,44,156,.18))] px-5 py-3 font-display text-xs font-semibold uppercase tracking-[0.14em] text-[#FFE600]">Payment summary</div>
             <dl className="grid gap-2 p-5 text-sm">
               {[['Conference fee', r.conference_fee], ['Workshop charges', r.workshop_total], ['Discounts', -r.auto_discount], ['Coupon discount', -r.coupon_discount], ['Waiver', -r.waiver_amount], ['Tax', r.tax_amount]].filter(([k, v]) => Number(v) !== 0 || k === 'Conference fee'|| k === 'Workshop charges').map(([k, v]) => (
                 <div key={k as string} className="flex justify-between"><dt className="text-slate-600">{k}</dt><dd className="tabular-nums">{Number(v) < 0 ? `– ${formatINR(-Number(v))}`: formatINR(v as number)}</dd></div>
@@ -111,12 +111,12 @@ export function RegistrationDetail({ id, perms, categories, workshops }: { id: s
           </section>
           <section className="card p-5">
             <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-slate-500"><History className="h-4 w-4"/>Change history</h2>
-            <ol className="relative space-y-4 border-l border-slate-200 pl-4">
+            <ol className="relative space-y-4 border-l border-white/15 pl-4">
               {r.history.map((h: any) => (
-                <li key={h.id} className="text-sm"><span className="absolute -left-[5px] mt-1.5 h-2.5 w-2.5 rounded-full bg-royal ring-2 ring-white"/>
-                  <div className="font-medium capitalize text-midnight">{h.action.replace(/_/g, ' ')}</div>
-                  <div className="text-xs text-slate-500">{fmtDateTime(h.created_at)} · {h.actor_label}</div>
-                  {h.details && Object.keys(h.details).length > 0 && <pre className="mt-1 max-h-28 overflow-auto whitespace-pre-wrap rounded bg-slate-50 p-2 text-[11px] text-slate-600">{JSON.stringify(h.details, null, 1).replace(/[{}"]/g, '').trim()}</pre>}
+                <li key={h.id} className="text-sm"><span className="absolute -left-[5px] mt-1.5 h-2.5 w-2.5 rounded-full bg-[#00F0FF] ring-2 ring-[#0F0B26]"/>
+                  <div className="font-medium capitalize text-white">{h.action.replace(/_/g, ' ')}</div>
+                  <div className="text-xs text-slate-400">{fmtDateTime(h.created_at)} · {h.actor_label}</div>
+                  {h.details && Object.keys(h.details).length > 0 && <pre className="mt-1 max-h-28 overflow-auto whitespace-pre-wrap rounded border border-white/10 bg-[#0A071E]/70 p-2 text-[11px] text-slate-500">{JSON.stringify(h.details, null, 1).replace(/[{}"]/g, '').trim()}</pre>}
                 </li>
               ))}
             </ol>
@@ -178,7 +178,7 @@ function WorkshopsModal({ r, workshops, onClose, onSaved }: { r: any; workshops:
       <p className="mb-3 text-sm text-slate-500">Seats are allocated in a locked transaction. If a workshop is full the delegate is placed on its waiting list. Overlapping timings are rejected.</p>
       <div className="grid max-h-[55vh] gap-2 overflow-y-auto sm:grid-cols-2">
         {workshops.map((w) => { const on = sel.includes(w.id); const left = w.capacity - w.booked; return (
-          <label key={w.id} className={cn('flex cursor-pointer items-start gap-3 rounded-xl border p-3 text-sm', on ? 'border-royal bg-royal-50/50': 'border-slate-200')}>
+          <label key={w.id} className={cn('flex cursor-pointer items-start gap-3 rounded-xl border p-3 text-sm', on ? 'border-[#02B7FD]/60 bg-[#02B7FD]/10': 'border-white/15 bg-white/[0.02]')}>
             <input type="checkbox" className="mt-0.5 h-4 w-4 rounded" checked={on} onChange={(e) => setSel(e.target.checked ? [...sel, w.id] : sel.filter((x) => x !== w.id))} />
             <span className="flex-1"><span className="block font-medium">{w.title}</span><span className="text-xs text-slate-500">{fmtDate(w.starts_at)} · {fmtTime(w.starts_at)}–{fmtTime(w.ends_at)} · {formatINR(w.fee)} · <span className={left <= 0 ? 'text-rose-600': ''}>{left} left</span></span></span>
           </label>); })}

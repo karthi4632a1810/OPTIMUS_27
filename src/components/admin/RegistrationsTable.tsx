@@ -52,7 +52,7 @@ export function RegistrationsTable({ title, subtitle, preset = {}, categories, w
         </div>
       </div>
       <div className="card overflow-hidden">
-        <div className="flex flex-col gap-3 border-b border-slate-100 p-4 lg:flex-row lg:items-center">
+        <div className="flex flex-col gap-3 border-b border-white/10 p-4 lg:flex-row lg:items-center">
           <div className="relative flex-1"><Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400"/><input className="input input-sm pl-9" placeholder="Search name, mobile, email or registration ID…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search registrations"/></div>
           <div className="flex flex-wrap items-center gap-2">
             {!('status'in preset) && <select aria-label="Status" className="input input-sm w-auto" value={f.status} onChange={(e) => setFilter('status', e.target.value)}><option value="">All statuses</option><option value="confirmed">Confirmed</option><option value="pending">Pending</option><option value="cancelled">Cancelled</option></select>}
@@ -61,7 +61,7 @@ export function RegistrationsTable({ title, subtitle, preset = {}, categories, w
           </div>
         </div>
         {showFilters && (
-          <div className="grid gap-3 border-b border-slate-100 bg-slate-50/60 p-4 md:grid-cols-2 xl:grid-cols-5">
+          <div className="grid gap-3 border-b border-white/10 bg-[#0A071E]/60 p-4 md:grid-cols-2 xl:grid-cols-5">
             <select aria-label="Category" className="input input-sm" value={f.category_id} onChange={(e) => setFilter('category_id', e.target.value)}><option value="">All categories</option>{categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
             <select aria-label="Workshop" className="input input-sm" value={f.workshop_id} onChange={(e) => setFilter('workshop_id', e.target.value)}><option value="">All workshops</option>{workshops.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
             <select aria-label="Attendance" className="input input-sm" value={f.attendance} onChange={(e) => setFilter('attendance', e.target.value)}><option value="">Any attendance</option><option value="in">Checked in</option><option value="out">Not checked in</option></select>
@@ -77,7 +77,7 @@ export function RegistrationsTable({ title, subtitle, preset = {}, categories, w
             <button className="btn-ghost btn-sm" onClick={() => setSel([])}>Clear</button></div>
         )}
         <div className="relative max-h-[65vh] overflow-auto">
-          {loading && <div className="absolute inset-0 z-20 grid place-items-center bg-white/50"><Spinner className="h-5 w-5 text-royal"/></div>}
+          {loading && <div className="absolute inset-0 z-20 grid place-items-center bg-[#060414]/60 backdrop-blur-[2px]"><Spinner className="h-5 w-5 text-[#00F0FF]"/></div>}
           <table className="table-x min-w-[1200px]">
             <thead><tr>
               <th className="w-8"><input type="checkbox" aria-label="Select all on page" className="h-4 w-4 rounded" checked={rows.length > 0 && rows.every((r) => sel.includes(r.id))} onChange={(e) => setSel(e.target.checked ? [...new Set([...sel, ...rows.map((r) => r.id)])] : sel.filter((id) => !rows.some((r) => r.id === id)))} /></th>
