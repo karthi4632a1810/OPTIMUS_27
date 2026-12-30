@@ -1,0 +1,10 @@
+node_modules
+.next
+.env
+.env.local
+data/pglite
+data/uploads
+
+# Local Netlify folder
+.netlify
+tsconfig.tsbuildinfo

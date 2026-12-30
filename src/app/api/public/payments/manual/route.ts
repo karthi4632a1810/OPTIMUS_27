@@ -1,0 +1,26 @@
+import { json, handle } from '@/lib/api';
+import { HttpError } from '@/lib/auth';
+import { delegateRegistrationBasic } from '@/lib/delegate';
+import { submitManualPayment } from '@/lib/payments';
+import { saveUpload } from '@/lib/storage';
+import { getActiveEvent } from '@/lib/event';
+import { notifySafe } from '@/lib/notify';
+import { rateLimit } from '@/lib/ratelimit';
+export const POST = handle(async (req: Request) => {
+  await rateLimit(req, 'manualpay', 8, 10 * 60);
+  const form = await req.formData();
+  const code = String(form.get('code') ?? ''), token = String(form.get('token') ?? '');
+  const reg = await delegateRegistrationBasic(code, token);
+  const mode = String(form.get('mode') ?? '');
+  const ev = await getActiveEvent();
+  if (!ev.payment_modes?.[mode]) throw new HttpError(422, 'This payment mode is not enabled.');
+  const reference = String(form.get('reference') ?? '').trim();
+  if (reference.length < 6 || reference.length > 60 || !/^[A-Za-z0-9\-/ ]+$/.test(reference)) throw new HttpError(422, 'Enter the transaction reference / UTR number (6–60 letters or digits).');
+  const amount = Number(form.get('amount'));
+  const file = form.get('screenshot');
+  if (!(file instanceof File) || file.size === 0) throw new HttpError(422, 'Please attach the payment screenshot.');
+  const saved = await saveUpload(file, 'payment-proofs', 'private', ['image/png', 'image/jpeg', 'image/webp', 'application/pdf']);
+  const p = await submitManualPayment({ regId: reg.id, mode, amount, reference, screenshotKey: saved.key });
+  notifySafe(reg.id, 'payment_submitted');
+  return json({ ok: true, txn: p.txn_code }, 201);
+});
